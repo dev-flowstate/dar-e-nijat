@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#e63946" />
+  <title>DARE-E-NIJAT — Finally, We Got Nijat!</title>
+  <meta name="description" content="A comic retro arcade mini-game inspired by the Pakistani drama Dare-e-Nijat. Three battles. Three victories. One family." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-scene="title">
+  <div id="app">
+    <div id="stage">
+      <canvas id="game" width="960" height="540"></canvas>
+
+      <div id="ui">
+        <!-- 1. OPENING SCREEN -->
+        <section id="scr-title" class="screen">
+          <div class="title-wrap">
+            <div class="logo-top">★ A Pakistani Drama Arcade ★</div>
+            <h1 class="logo"><span class="l1">DARE-E-</span><span class="l2">NIJAT</span></h1>
+            <div class="tagline">Finally, We Got Nijat!</div>
+            <button class="btn btn-big pulse" data-act="start">START GAME</button>
+            <div class="hint">🔊 Sound on for max drama · Keyboard or touch</div>
+          </div>
+        </section>
+
+        <!-- 2. STORY INTRO -->
+        <section id="scr-story" class="screen">
+          <div class="caption" id="story-cap"></div>
+          <div class="story-nav">
+            <div class="dots" id="story-dots"></div>
+            <button class="btn ghost small" data-act="story-skip">SKIP</button>
+            <button class="btn" id="story-next" data-act="story-next">NEXT ▶</button>
+          </div>
+        </section>
+
+        <!-- 3. LEVEL SELECT -->
+        <section id="scr-select" class="screen">
+          <h2 class="screen-title">CHOOSE YOUR BATTLE</h2>
+          <div class="cards" id="cards"></div>
+          <div class="select-foot">
+            <button class="btn ghost small" data-act="title">◀ TITLE</button>
+            <span id="total-score" class="total"></span>
+            <button class="btn ghost small" data-act="story">STORY</button>
+            <button class="btn ghost small" data-act="reset">RESET</button>
+          </div>
+        </section>
+
+        <!-- LEVEL INTRO -->
+        <section id="scr-intro" class="screen dim">
+          <div class="panel">
+            <div class="tag" id="intro-tag"></div>
+            <h2 id="intro-title"></h2>
+            <div class="mission" id="intro-mission"></div>
+            <p id="intro-story"></p>
+            <div class="controls" id="intro-controls"></div>
+            <div class="btn-row">
+              <button class="btn ghost" data-act="quit">◀ MAP</button>
+              <button class="btn btn-big pulse" id="intro-go" data-act="begin">LET'S GO!</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAUSE -->
+        <section id="scr-pause" class="screen dim">
+          <div class="panel small-panel">
+            <h2>PAUSED</h2>
+            <div class="btn-col">
+              <button class="btn" data-act="resume">RESUME</button>
+              <button class="btn ghost" data-act="restart">RESTART LEVEL</button>
+              <button class="btn ghost" data-act="quit">LEVEL MAP</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESULT (victory / defeat) -->
+        <section id="scr-result" class="screen">
+          <div class="panel" id="result-panel">
+            <div class="tag" id="res-tag"></div>
+            <h2 id="res-title"></h2>
+            <div class="res-msg" id="res-msg"></div>
+            <div class="stats" id="res-stats"></div>
+            <div class="btn-row" id="res-btns"></div>
+          </div>
+        </section>
+
+        <!-- 8. FINAL ENDING -->
+        <section id="scr-ending" class="screen">
+          <div class="end-text">
+            <h1 class="end-big"><span class="a">AND FINALLY...</span><span class="b">WE GOT NIJAT!</span></h1>
+            <p class="end-sub">Three battles. Three victories. One family. One happy ending.</p>
+            <div class="end-row">
+              <span id="end-score" class="total"></span>
+              <button class="btn btn-big pulse" data-act="playagain">PLAY AGAIN</button>
+              <button class="btn ghost small" data-act="map">LEVEL MAP</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="topbar">
+        <button id="btn-sound" class="icon-btn" data-act="sound" aria-label="Toggle sound">🔊</button>
+        <button id="btn-pause" class="icon-btn" data-act="pause" aria-label="Pause" style="display:none">⏸</button>
+      </div>
+
+      <div id="touch">
+        <div class="dpad">
+          <button data-k="up" class="tk up" aria-label="Up">▲</button>
+          <button data-k="left" class="tk left" aria-label="Left">◀</button>
+          <button data-k="right" class="tk right" aria-label="Right">▶</button>
+          <button data-k="down" class="tk down" aria-label="Down">▼</button>
+        </div>
+        <div class="acts">
+          <button data-k="c" class="tk c" id="tk-c">C</button>
+          <button data-k="b" class="tk b" id="tk-b">B</button>
+          <button data-k="a" class="tk a" id="tk-a">A</button>
+        </div>
+      </div>
+
+      <div id="wipe"></div>
+    </div>
+    <div id="rotate"><div>📱↻<br />Rotate your phone<br />for the full drama!</div></div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="assets/characters/faces.js"></script>
+  <script src="js/scenes/menus.js"></script>
+  <script src="js/scenes/level1.js"></script>
+  <script src="js/scenes/level2.js"></script>
+  <script src="js/scenes/level3.js"></script>
+  <script src="js/scenes/victory.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
